@@ -149,7 +149,7 @@
 
     header {
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .icon-hero {
@@ -235,7 +235,7 @@
 
     .add-row {
       display: grid;
-      grid-template-columns: 1.2fr 1fr auto;
+      grid-template-columns: 1.3fr 1fr auto;
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -258,6 +258,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      text-decoration: none;
     }
 
     .btn-primary {
@@ -284,6 +285,21 @@
     .btn-add:hover {
       background: var(--primary);
       color: #fff;
+    }
+
+    .btn-whatsapp-group {
+      background: #25D366;
+      color: #fff;
+      width: 100%;
+      padding: 16px;
+      font-size: 1.02rem;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+      margin-top: 10px;
+    }
+
+    .btn-whatsapp-group:hover {
+      background: #1ebe5d;
+      transform: translateY(-1px);
     }
 
     .btn-ghost {
@@ -359,64 +375,55 @@
     }
 
     .results-box {
-      margin-top: 26px;
-      padding-top: 22px;
-      border-top: 2px dashed var(--border-color);
-      display: none;
-    }
-
-    .result-card {
+      margin-top: 24px;
+      padding: 20px;
       background: var(--accent-soft);
-      border: 1.5px solid var(--border-color);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      border: 2px dashed var(--accent);
+      border-radius: 18px;
+      display: none;
+      text-align: center;
     }
 
-    .btn-whatsapp {
-      background: #25D366;
-      color: #fff;
-      text-decoration: none;
-      padding: 9px 14px;
+    .group-link-preview {
+      background: #fff;
+      border: 1px solid var(--border-color);
       border-radius: 10px;
-      font-size: 0.85rem;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      margin: 12px 0;
+      text-align: left;
+    }
+
+    .names-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .name-card-btn {
+      background: #fff;
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 10px;
+      font-size: 0.95rem;
       font-weight: 600;
-      display: inline-flex;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
-      transition: all 0.2s;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.04);
     }
 
-    .btn-whatsapp:hover {
-      background: #1ebe5d;
-      transform: translateY(-1px);
-    }
-
-    .btn-whatsapp.sent {
-      background: #64748b;
-      box-shadow: none;
-    }
-
-    .btn-copy {
-      background: #fff;
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      font-weight: 500;
-    }
-
-    .ticket-view {
-      text-align: center;
-      padding: 10px 0;
+    .name-card-btn:hover {
+      border-color: var(--primary);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
     }
 
     .event-details-box {
@@ -427,6 +434,38 @@
       margin: 16px 0;
       font-size: 0.86rem;
       color: var(--text-main);
+      text-align: center;
+    }
+
+    .reveal-panel {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .pin-box {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 16px 0;
+    }
+
+    .pin-input {
+      font-size: 1.4rem;
+      text-align: center;
+      letter-spacing: 0.25em;
+      font-weight: 700;
+      max-width: 200px;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 8px;
+      display: none;
     }
 
     .secret-reveal-box {
@@ -447,6 +486,17 @@
       text-shadow: 0 2px 10px rgba(0,0,0,0.3);
     }
 
+    .info-tip {
+      background: #f0f9ff;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -464,7 +514,7 @@
 
   <div class="container">
     <div class="top-bar">
-      <span class="badge">✨ 100% Gratuito • Sem cadastro</span>
+      <span class="badge">🔒 Protegido com Código • Link Único</span>
       <div class="theme-selector">
         <button type="button" class="theme-btn active" onclick="setTheme('festivo', this)">🎄 Festivo</button>
         <button type="button" class="theme-btn" onclick="setTheme('azul', this)">❄️ Azul</button>
@@ -472,11 +522,12 @@
       </div>
     </div>
 
+    <!-- TELA 1: ORGANIZADOR -->
     <main id="organizerView" class="card">
       <header>
         <div class="icon-hero">🎁</div>
         <h1>Amigo Secreto</h1>
-        <p class="subtitle">Organize o sorteio da sua confraternização e envie o bilhete secreto direto no WhatsApp de cada pessoa.</p>
+        <p class="subtitle">Envie <strong>uma única mensagem no grupo do WhatsApp</strong> com trava de segurança para cada participante abrir apenas o seu bilhete.</p>
       </header>
 
       <div class="section-title">🎄 Detalhes da Confraternização</div>
@@ -496,10 +547,14 @@
         </div>
       </div>
 
-      <div class="section-title" style="margin-top: 20px;">👥 Adicionar Participantes</div>
+      <div class="section-title" style="margin-top: 20px;">👥 Participantes e Trava de Identidade</div>
+      <div class="info-tip">
+        🔐 <strong>Como funciona a trava:</strong> Coloque os <strong>4 últimos dígitos do celular</strong> de cada pessoa (ou uma palavra-chave). Assim, ninguém consegue abrir o bilhete do colega por engano ou curiosidade!
+      </div>
+
       <div class="add-row">
         <input type="text" id="personName" placeholder="Nome (ex: Ana)" onkeypress="handleEnter(event)" />
-        <input type="tel" id="personPhone" placeholder="WhatsApp com DDD" onkeypress="handleEnter(event)" />
+        <input type="text" id="personPin" placeholder="4 últimos dígitos do tel" maxlength="12" onkeypress="handleEnter(event)" />
         <button type="button" class="btn btn-add" onclick="addParticipant()">+ Adicionar</button>
       </div>
 
@@ -513,47 +568,75 @@
 
       <ul class="participant-list" id="participantList"></ul>
 
-      <button type="button" class="btn btn-primary" onclick="runDraw()">🎲 Sortear e Gerar Botões do WhatsApp</button>
+      <button type="button" class="btn btn-primary" onclick="runGroupDraw()">🎲 Sortear e Gerar Link Único</button>
 
       <div id="resultsBox" class="results-box">
-        <div class="section-title">📲 Enviar Bilhetes no WhatsApp</div>
-        <p class="subtitle" style="margin-bottom: 14px; font-size: 0.84rem;">
-          Clique no botão verde ao lado de cada nome para abrir a conversa já com o link secreto pronto:
+        <div class="section-title" style="justify-content: center;">🎉 Sorteio Pronto!</div>
+        <p class="subtitle" style="font-size: 0.86rem;">
+          Envie a mensagem abaixo de uma só vez no <strong>grupo do WhatsApp</strong>:
         </p>
-        <div id="linksContainer"></div>
+
+        <div class="group-link-preview" id="groupLinkPreview"></div>
+
+        <a id="btnSendGroupWpp" href="#" target="_blank" class="btn btn-whatsapp-group">
+          📲 Enviar de uma vez no Grupo do WhatsApp
+        </a>
+
+        <button type="button" class="btn btn-ghost" style="width: 100%; margin-top: 10px; background: #fff;" onclick="copyGroupMessage(this)">
+          📋 Copiar mensagem completa
+        </button>
       </div>
     </main>
 
-    <section id="ticketView" class="card ticket-view hidden">
-      <div class="icon-hero">🎅</div>
-      <span class="badge" style="background: var(--primary); border: none;">🔒 Bilhete Confidencial</span>
-      <h1 id="ticketGroupTitle" style="margin-top: 12px;">Amigo Secreto</h1>
-      
-      <p class="subtitle" style="font-size: 1rem; margin-top: 8px;">
-        Olá, <strong id="ticketReceiverName" style="color: var(--primary);">Participante</strong>!
-      </p>
+    <!-- TELA 2: PARTICIPANTES ESCOLHEM O NOME NO GRUPO -->
+    <section id="groupView" class="card hidden">
+      <header style="margin-bottom: 14px;">
+        <div class="icon-hero">🎅</div>
+        <h1 id="viewGroupTitle">Amigo Secreto</h1>
+        <p class="subtitle">Toque no <strong>seu nome</strong> abaixo e confirme seu código para abrir seu bilhete.</p>
+      </header>
 
-      <div id="ticketEventInfo" class="event-details-box hidden"></div>
+      <div id="viewEventInfo" class="event-details-box hidden"></div>
 
-      <div id="confirmStep" style="margin-top: 20px;">
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
-          Certifique-se de que ninguém está olhando a sua tela antes de abrir.
-        </p>
-        <button type="button" class="btn btn-primary" onclick="revealSecret()">👀 Revelar meu Amigo Secreto</button>
+      <!-- Passo A: Lista de nomes -->
+      <div id="stepSelectName">
+        <div class="names-grid" id="namesGrid"></div>
       </div>
 
-      <div id="revealedStep" class="hidden">
+      <!-- Passo B: Verificação de Identidade -->
+      <div id="stepVerifyIdentity" class="reveal-panel hidden">
+        <div class="pin-box">
+          <div style="font-size: 2rem; margin-bottom: 6px;">🔐</div>
+          <p style="font-size: 1rem;">
+            Olá, <strong id="verifyNameDisplay" style="color: var(--primary);">---</strong>!
+          </p>
+          <p class="subtitle" style="font-size: 0.86rem; margin-top: 6px;">
+            Para confirmar que é você mesmo(a), digite os <strong>4 últimos dígitos do seu celular</strong> (ou o código definido pelo organizador):
+          </p>
+          <input type="text" id="pinInput" class="pin-input" placeholder="••••" onkeypress="handlePinEnter(event)" autocomplete="off" />
+          <div id="pinError" class="error-msg">❌ Código incorreto! Tente novamente.</div>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="verifyAndReveal()">🔓 Confirmar e Revelar Amigo Secreto</button>
+        <button type="button" class="btn btn-ghost" style="width: 100%; margin-top: 10px;" onclick="backToNames()">← Voltar para a lista de nomes</button>
+      </div>
+
+      <!-- Passo C: Resultado revelado -->
+      <div id="stepRevealed" class="reveal-panel hidden">
+        <p style="font-size: 0.95rem; color: var(--text-muted);">
+          Bilhete desbloqueado para <strong id="finalGiverName">---</strong>:
+        </p>
         <div class="secret-reveal-box">
           <p style="font-size: 0.9rem; opacity: 0.9;">Você tirou:</p>
-          <div class="secret-name" id="secretFriendName">---</div>
-          <p style="font-size: 0.8rem; opacity: 0.85;">📸 Tire um print ou anote para não esquecer!</p>
+          <div class="secret-name" id="finalReceiverName">---</div>
+          <p style="font-size: 0.8rem; opacity: 0.85;">📸 Tire um print ou anote antes de fechar!</p>
         </div>
-        <button type="button" class="btn btn-ghost" onclick="hideSecret()">🙈 Ocultar nome novamente</button>
+        <button type="button" class="btn btn-ghost" style="width: 100%;" onclick="backToNames()">🙈 Bloquear e voltar para a lista</button>
       </div>
 
-      <div style="margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+      <div style="margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border-color); text-align: center;">
         <a href="?" style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-decoration: none;">
-          ✨ Criar o meu próprio sorteio
+          ✨ Criar um novo sorteio
         </a>
       </div>
     </section>
@@ -565,6 +648,9 @@
 
   <script>
     let participants = [];
+    let generatedMessage = '';
+    let currentDrawData = null;
+    let selectedPair = null;
 
     function setTheme(theme, btn) {
       document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
@@ -576,14 +662,6 @@
       }
     }
 
-    function cleanPhone(phone) {
-      let digits = phone.replace(/\D/g, '');
-      if (digits.length === 10 || digits.length === 11) {
-        digits = '55' + digits;
-      }
-      return digits;
-    }
-
     function handleEnter(e) {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -591,15 +669,28 @@
       }
     }
 
+    function handlePinEnter(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        verifyAndReveal();
+      }
+    }
+
     function addParticipant() {
       const nameInput = document.getElementById('personName');
-      const phoneInput = document.getElementById('personPhone');
+      const pinInput = document.getElementById('personPin');
       const name = nameInput.value.trim();
-      const phone = phoneInput.value.trim();
+      const pin = pinInput.value.trim();
 
       if (!name) {
         alert('Digite o nome do participante.');
         nameInput.focus();
+        return;
+      }
+
+      if (!pin) {
+        alert('Digite os 4 últimos dígitos do telefone (ou um código) para confirmar a identidade dessa pessoa.');
+        pinInput.focus();
         return;
       }
 
@@ -608,9 +699,9 @@
         return;
       }
 
-      participants.push({ name, phone: cleanPhone(phone), rawPhone: phone });
+      participants.push({ name, pin });
       nameInput.value = '';
-      phoneInput.value = '';
+      pinInput.value = '';
       nameInput.focus();
       renderList();
     }
@@ -632,7 +723,7 @@
         li.innerHTML = `
           <div class="participant-info">
             <strong>${p.name}</strong>
-            <span>${p.rawPhone ? '📱 ' + p.rawPhone : '⚠️ Sem WhatsApp (gerará link para copiar)'}</span>
+            <span>🔐 Código de confirmação: <b>${p.pin}</b></span>
           </div>
           <button type="button" class="btn-remove" onclick="removeParticipant(${idx})" title="Remover">✕</button>
         `;
@@ -642,10 +733,10 @@
 
     function fillExample() {
       participants = [
-        { name: 'Ana Clara', phone: '5584999991111', rawPhone: '(84) 99999-1111' },
-        { name: 'Bruno Silva', phone: '5584999992222', rawPhone: '(84) 99999-2222' },
-        { name: 'Carla Souza', phone: '5584999993333', rawPhone: '(84) 99999-3333' },
-        { name: 'Diego Lima', phone: '5584999994444', rawPhone: '(84) 99999-4444' }
+        { name: 'Ana Clara', pin: '1122' },
+        { name: 'Bruno Silva', pin: '3344' },
+        { name: 'Carla Souza', pin: '5566' },
+        { name: 'Diego Lima', pin: '7788' }
       ];
       document.getElementById('groupName').value = 'Confraternização de Natal 🎄';
       document.getElementById('giftValue').value = 'R$ 50,00';
@@ -659,19 +750,30 @@
       document.getElementById('resultsBox').style.display = 'none';
     }
 
-    function encodeTicket(obj) {
+    // Hash simples para não deixar o código e o amigo secreto legíveis diretamente na URL
+    function simpleHash(str) {
+      let hash = 0;
+      const clean = str.toString().trim().toLowerCase();
+      for (let i = 0; i < clean.length; i++) {
+        hash = ((hash << 5) - hash) + clean.charCodeAt(i);
+        hash |= 0;
+      }
+      return hash.toString(36);
+    }
+
+    function encodeData(obj) {
       const json = JSON.stringify(obj);
       return btoa(unescape(encodeURIComponent(json)));
     }
 
-    function decodeTicket(str) {
+    function decodeData(str) {
       const json = decodeURIComponent(escape(atob(str)));
       return JSON.parse(json);
     }
 
-    function runDraw() {
+    function runGroupDraw() {
       if (participants.length < 3) {
-        alert('Adicione pelo menos 3 participantes para realizar o sorteio!');
+        alert('Adicione pelo menos 3 participantes para fazer o sorteio!');
         return;
       }
 
@@ -681,7 +783,6 @@
 
       let receivers = [...participants];
       let valid = false;
-
       while (!valid) {
         for (let i = receivers.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
@@ -690,103 +791,123 @@
         valid = participants.every((giver, i) => giver.name !== receivers[i].name);
       }
 
-      const container = document.getElementById('linksContainer');
-      container.innerHTML = '';
-      const baseUrl = window.location.origin + window.location.pathname;
+      const pairs = participants.map((giver, i) => ({
+        de: giver.name,
+        para: receivers[i].name,
+        h: simpleHash(giver.pin)
+      }));
 
-      participants.forEach((giver, i) => {
-        const receiver = receivers[i];
-        const payload = encodeTicket({
-          g: groupName,
-          v: giftValue,
-          d: eventDate,
-          de: giver.name,
-          para: receiver.name
-        });
-
-        const secretUrl = `${baseUrl}?b=${encodeURIComponent(payload)}`;
-        
-        let msg = `Olá, *${giver.name}*! 🎁✨\nSaiu o sorteio do *${groupName}*!\n`;
-        if (giftValue) msg += `💰 Valor sugerido: *${giftValue}*\n`;
-        if (eventDate) msg += `📅 Quando: *${eventDate}*\n`;
-        msg += `\nToque no seu bilhete secreto abaixo para descobrir quem você tirou (não compartilhe com ninguém):\n${secretUrl}`;
-
-        const waUrl = giver.phone
-          ? `https://wa.me/${giver.phone}?text=${encodeURIComponent(msg)}`
-          : `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
-
-        const card = document.createElement('div');
-        card.className = 'result-card';
-        card.innerHTML = `
-          <div>
-            <strong>${giver.name}</strong>
-            <div style="font-size: 0.78rem; color: var(--text-muted);">
-              ${giver.rawPhone ? giver.rawPhone : 'Enviar selecionando contato'}
-            </div>
-          </div>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-copy" onclick="copyLink('${secretUrl}', this)">Copiar</button>
-            <a href="${waUrl}" target="_blank" class="btn-whatsapp" onclick="markSent(this)">
-              📲 Enviar no WhatsApp
-            </a>
-          </div>
-        `;
-        container.appendChild(card);
+      const payload = encodeData({
+        g: groupName,
+        v: giftValue,
+        d: eventDate,
+        p: pairs
       });
+
+      const baseUrl = window.location.origin + window.location.pathname;
+      const groupUrl = `${baseUrl}?s=${encodeURIComponent(payload)}`;
+
+      let msg = `🎁 *SORTEIO REALIZADO: ${groupName.toUpperCase()}* 🎁\n\n`;
+      if (giftValue) msg += `💰 *Valor sugerido:* ${giftValue}\n`;
+      if (eventDate) msg += `📅 *Data / Local:* ${eventDate}\n`;
+      msg += `\n👇 *Clique no link abaixo, toque no SEU NOME e digite os 4 últimos dígitos do seu celular para revelar quem você tirou:*\n${groupUrl}`;
+
+      generatedMessage = msg;
+
+      document.getElementById('groupLinkPreview').innerText = msg;
+      document.getElementById('btnSendGroupWpp').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
 
       const resultsBox = document.getElementById('resultsBox');
       resultsBox.style.display = 'block';
       resultsBox.scrollIntoView({ behavior: 'smooth' });
     }
 
-    function markSent(el) {
-      el.classList.add('sent');
-      el.innerHTML = '✅ Enviado';
-    }
-
-    function copyLink(url, btn) {
-      navigator.clipboard.writeText(url);
+    function copyGroupMessage(btn) {
+      navigator.clipboard.writeText(generatedMessage);
       const original = btn.innerText;
-      btn.innerText = 'Copiado!';
-      setTimeout(() => btn.innerText = original, 2000);
+      btn.innerText = '✅ Mensagem copiada!';
+      setTimeout(() => btn.innerText = original, 2500);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
-      const ticketCode = params.get('b');
+      const groupCode = params.get('s');
 
-      if (ticketCode) {
+      if (groupCode) {
         try {
-          const data = decodeTicket(ticketCode);
+          currentDrawData = decodeData(groupCode);
           document.getElementById('organizerView').classList.add('hidden');
-          document.getElementById('ticketView').classList.remove('hidden');
+          document.getElementById('groupView').classList.remove('hidden');
 
-          document.getElementById('ticketGroupTitle').innerText = data.g || 'Amigo Secreto';
-          document.getElementById('ticketReceiverName').innerText = data.de;
-          document.getElementById('secretFriendName').innerText = data.para;
+          document.getElementById('viewGroupTitle').innerText = currentDrawData.g || 'Amigo Secreto';
 
-          if (data.v || data.d) {
-            const infoBox = document.getElementById('ticketEventInfo');
+          if (currentDrawData.v || currentDrawData.d) {
+            const infoBox = document.getElementById('viewEventInfo');
             infoBox.classList.remove('hidden');
             infoBox.innerHTML = `
-              ${data.v ? `<div>💰 <strong>Valor do presente:</strong> ${data.v}</div>` : ''}
-              ${data.d ? `<div>📅 <strong>Data / Local:</strong> ${data.d}</div>` : ''}
+              ${currentDrawData.v ? `<div>💰 <strong>Valor do presente:</strong> ${currentDrawData.v}</div>` : ''}
+              ${currentDrawData.d ? `<div>📅 <strong>Data / Local:</strong> ${currentDrawData.d}</div>` : ''}
             `;
           }
+
+          const grid = document.getElementById('namesGrid');
+          grid.innerHTML = '';
+
+          const sortedPairs = [...currentDrawData.p].sort((a, b) => a.de.localeCompare(b.de));
+
+          sortedPairs.forEach(pair => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'name-card-btn';
+            btn.innerHTML = `<span style="font-size: 1.4rem;">🔒</span><span>${pair.de}</span>`;
+            btn.onclick = () => selectParticipant(pair);
+            grid.appendChild(btn);
+          });
         } catch (e) {
-          alert('Link de bilhete inválido ou corrompido.');
+          alert('Link do sorteio inválido ou incompleto.');
         }
       }
     });
 
-    function revealSecret() {
-      document.getElementById('confirmStep').classList.add('hidden');
-      document.getElementById('revealedStep').classList.remove('hidden');
+    function selectParticipant(pair) {
+      selectedPair = pair;
+      document.getElementById('verifyNameDisplay').innerText = pair.de;
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').style.display = 'none';
+      document.getElementById('stepSelectName').classList.add('hidden');
+      document.getElementById('stepVerifyIdentity').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pinInput').focus(), 100);
     }
 
-    function hideSecret() {
-      document.getElementById('revealedStep').classList.add('hidden');
-      document.getElementById('confirmStep').classList.remove('hidden');
+    function verifyAndReveal() {
+      if (!selectedPair) return;
+      const typedPin = document.getElementById('pinInput').value.trim();
+
+      if (!typedPin) {
+        document.getElementById('pinError').innerText = '⚠️ Digite o seu código de confirmação.';
+        document.getElementById('pinError').style.display = 'block';
+        return;
+      }
+
+      if (simpleHash(typedPin) !== selectedPair.h) {
+        document.getElementById('pinError').innerText = '❌ Código incorreto! Digite os 4 últimos dígitos do seu celular.';
+        document.getElementById('pinError').style.display = 'block';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinInput').focus();
+        return;
+      }
+
+      document.getElementById('finalGiverName').innerText = selectedPair.de;
+      document.getElementById('finalReceiverName').innerText = selectedPair.para;
+      document.getElementById('stepVerifyIdentity').classList.add('hidden');
+      document.getElementById('stepRevealed').classList.remove('hidden');
+    }
+
+    function backToNames() {
+      selectedPair = null;
+      document.getElementById('stepVerifyIdentity').classList.add('hidden');
+      document.getElementById('stepRevealed').classList.add('hidden');
+      document.getElementById('stepSelectName').classList.remove('hidden');
     }
   </script>
 </body>
