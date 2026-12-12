@@ -2,708 +2,683 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Amigo Secreto Interativo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Secreto Interativo 🎁</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-top: #eef4ff;
-      --bg-bottom: #f8fafc;
-      --card: #ffffff;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --accent: #f59e0b;
-      --whatsapp: #16a34a;
-      --whatsapp-dark: #15803d;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --ring: rgba(37, 99, 235, 0.2);
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 10px;
-      --shadow: 0 18px 40px -14px rgba(15, 23, 42, 0.14), 0 4px 10px rgba(15, 23, 42, 0.04);
+      /* Tema Festivo (Padrão) */
+      --bg-gradient: linear-gradient(135deg, #1a0b0e 0%, #3b0d14 50%, #1c1018 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --primary: #c02638;
+      --primary-hover: #9e1b2b;
+      --accent: #d4af37;
+      --accent-soft: #fdf8e7;
+      --text-main: #2d1a1e;
+      --text-muted: #6b5257;
+      --border-color: #eed6da;
     }
 
-    body[data-theme="festivo"] {
-      --bg-top: #fff1f2;
-      --bg-bottom: #fffbeb;
-      --primary: #dc2626;
-      --primary-dark: #b91c1c;
-      --primary-soft: #fef2f2;
-      --accent: #d97706;
-      --ring: rgba(220, 38, 38, 0.18);
+    [data-theme="azul"] {
+      --bg-gradient: linear-gradient(135deg, #0b192c 0%, #1e3e62 50%, #0f253e 100%);
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #38bdf8;
+      --accent-soft: #f0f9ff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
     }
 
-    body[data-theme="moderno"] {
-      --bg-top: #f3e8ff;
-      --bg-bottom: #f8fafc;
+    [data-theme="roxo"] {
+      --bg-gradient: linear-gradient(135deg, #1e1035 0%, #3b1d6e 50%, #241142 100%);
       --primary: #7c3aed;
-      --primary-dark: #6d28d9;
-      --primary-soft: #f5f3ff;
-      --accent: #06b6d4;
-      --ring: rgba(124, 58, 237, 0.2);
+      --primary-hover: #6d28d9;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --text-main: #1f1635;
+      --text-muted: #5b4e75;
+      --border-color: #ddd6fe;
     }
 
     * {
       box-sizing: border-box;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
     }
 
     body {
-      margin: 0;
-      min-height: 100dvh;
-      padding: clamp(12px, 3vw, 28px);
-      padding-bottom: calc(clamp(12px, 3vw, 28px) + env(safe-area-inset-bottom));
-      background:
-        radial-gradient(circle at top right, var(--primary-soft), transparent 48%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 65%, var(--bg-bottom) 100%);
-      color: var(--text);
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text-main);
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      transition: background 0.3s ease;
+      padding: 24px 16px 48px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Detalhes festivos de fundo */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(255, 215, 0, 0.18) 2px, transparent 3px),
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.2) 2px, transparent 3px),
+        radial-gradient(circle at 75% 75%, rgba(255, 215, 0, 0.15) 3px, transparent 4px),
+        radial-gradient(circle at 25% 85%, rgba(255, 255, 255, 0.15) 2px, transparent 3px),
+        radial-gradient(circle at 50% 45%, rgba(255, 215, 0, 0.12) 2px, transparent 3px);
+      background-size: 250px 250px;
+      z-index: 0;
     }
 
     .container {
       width: 100%;
-      max-width: 540px;
-      background: var(--card);
-      border: 1px solid rgba(226, 232, 240, 0.95);
-      border-radius: var(--radius-xl);
-      padding: clamp(20px, 5vw, 34px);
-      box-shadow: var(--shadow);
+      max-width: 580px;
+      position: relative;
+      z-index: 1;
     }
 
+    /* Barra superior */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
       margin-bottom: 18px;
       flex-wrap: wrap;
+      gap: 10px;
     }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 6px 14px;
       border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    .theme-switcher {
-      display: inline-flex;
-      background: #f1f5f9;
-      padding: 3px;
+    .theme-selector {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px;
       border-radius: 999px;
-      gap: 2px;
+      backdrop-filter: blur(8px);
     }
 
     .theme-btn {
       border: none;
       background: transparent;
-      color: var(--muted);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 5px 10px;
+      color: #fff;
+      padding: 5px 12px;
       border-radius: 999px;
+      font-size: 0.78rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.2s;
+      font-weight: 500;
     }
 
     .theme-btn.active {
-      background: #ffffff;
-      color: var(--text);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      background: #fff;
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
 
-    .header {
+    /* Cartão principal */
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 32px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+    }
+
+    header {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 26px;
+    }
+
+    .icon-hero {
+      font-size: 3rem;
+      display: inline-block;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
     h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.4rem, 4.5vw, 1.85rem);
-      line-height: 1.22;
-      font-weight: 850;
-      letter-spacing: -0.025em;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 8px;
     }
 
-    p {
-      margin: 0;
-      color: var(--muted);
-      font-size: clamp(0.9rem, 2.8vw, 0.98rem);
-      line-height: 1.55;
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
     }
 
-    .field {
+    /* Formulário */
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
       margin-bottom: 16px;
     }
 
-    .label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
+    @media (max-width: 480px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group {
+      margin-bottom: 14px;
     }
 
     label {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .counter-text {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-main);
     }
 
     input, textarea {
       width: 100%;
-      padding: 13px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      font-size: 1rem;
-      color: var(--text);
-      background: #ffffff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-color);
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #fff;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px var(--ring);
+      box-shadow: 0 0 0 3px rgba(192, 38, 56, 0.12);
     }
 
-    textarea {
-      min-height: 132px;
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    .quick-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .chip-btn {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    button.btn-primary {
-      width: 100%;
-      min-height: 50px;
-      padding: 14px 18px;
-      border: none;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #ffffff;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 18px -6px var(--ring);
-      transition: transform 0.12s ease, filter 0.2s ease;
-    }
-
-    button.btn-primary:hover {
-      filter: brightness(1.04);
-    }
-
-    button.btn-primary:active {
-      transform: scale(0.99);
-    }
-
-    .results-area {
-      margin-top: 26px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
-      animation: fadeSlide 0.25s ease-out;
-    }
-
-    .results-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* Adicionar participantes */
+    .add-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
       gap: 8px;
       margin-bottom: 12px;
-      flex-wrap: wrap;
     }
 
-    .results-title {
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--text);
+    @media (max-width: 500px) {
+      .add-row {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .count-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .link-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      background: #fafcff;
-      border-radius: var(--radius-md);
-      margin-top: 10px;
-      transition: border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .link-item:hover {
-      border-color: #cbd5e1;
-      transform: translateY(-1px);
-    }
-
-    .participant-name {
-      font-weight: 700;
-      font-size: 0.98rem;
-      word-break: break-word;
-    }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn-action {
-      min-height: 38px;
-      padding: 8px 12px;
+    .btn {
       border: none;
-      border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      font-weight: 700;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 600;
+      font-size: 0.92rem;
       cursor: pointer;
+      transition: all 0.2s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background-color 0.2s, transform 0.1s;
+      gap: 8px;
     }
 
-    .btn-action:active {
-      transform: scale(0.97);
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+      padding: 15px;
+      font-size: 1rem;
+      box-shadow: 0 8px 20px rgba(192, 38, 56, 0.28);
+      margin-top: 8px;
     }
 
-    .btn-copy {
-      background: #0f172a;
-      color: #ffffff;
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
     }
 
-    .btn-copy:hover {
-      background: #1e293b;
-    }
-
-    .btn-copy.copied {
-      background: var(--whatsapp);
-    }
-
-    .btn-wa {
-      background: var(--whatsapp);
-      color: #ffffff;
-    }
-
-    .btn-wa:hover {
-      background: var(--whatsapp-dark);
-    }
-
-    .envelope-stage {
-      text-align: center;
-      padding: 12px 0 4px;
-    }
-
-    .gift-orb {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 14px;
-      border-radius: 22px;
-      background: var(--primary-soft);
-      border: 2px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      box-shadow: 0 10px 24px -10px var(--ring);
-      transition: transform 0.25s ease;
-    }
-
-    .gift-orb.opened {
-      transform: scale(1.06) rotate(-4deg);
-    }
-
-    .reveal-box {
-      text-align: center;
-      padding: clamp(22px, 6vw, 30px) 18px;
-      background: var(--primary-soft);
-      border: 2px dashed var(--primary);
-      border-radius: var(--radius-lg);
-      margin-top: 16px;
-      animation: popReveal 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
-    }
-
-    .reveal-label {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .secret-name {
-      font-size: clamp(1.7rem, 6.2vw, 2.25rem);
-      font-weight: 900;
+    .btn-add {
+      background: var(--accent-soft);
       color: var(--primary);
-      margin: 10px 0 8px;
-      line-height: 1.2;
-      word-break: break-word;
+      border: 1.5px solid var(--primary);
     }
 
-    .secret-tip {
-      font-size: 0.84rem;
-      color: var(--muted);
+    .btn-add:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-ghost:hover {
+      background: #f8fafc;
+      color: var(--text-main);
+    }
+
+    /* Lista de participantes cadastrados */
+    .participants-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0 8px;
+    }
+
+    .count-pill {
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .participant-list {
+      list-style: none;
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
-    .btn-secondary-ghost {
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      font-weight: 700;
+    .participant-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border-color);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .participant-info strong {
+      display: block;
+      color: var(--text-main);
+    }
+
+    .participant-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .btn-remove {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       cursor: pointer;
+      font-weight: bold;
     }
 
-    .btn-secondary-ghost:hover {
-      background: #f8fafc;
+    /* Resultados / Links WhatsApp */
+    .results-box {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 2px dashed var(--border-color);
+      display: none;
     }
 
-    @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .result-card {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    @keyframes popReveal {
-      0% {
-        opacity: 0;
-        transform: scale(0.94) translateY(8px);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+      transition: all 0.2s;
     }
 
-    @media (max-width: 460px) {
-      body {
-        align-items: flex-start;
-      }
-
-      .link-item {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .actions {
-        width: 100%;
-      }
-
-      .btn-action {
-        flex: 1;
-        min-height: 42px;
-      }
+    .btn-whatsapp:hover {
+      background: #1ebe5d;
+      transform: translateY(-1px);
     }
 
-    .hidden {
-      display: none !important;
-    }
-  </style>
-</head>
-<body data-theme="classico">
-
-  <!-- TELA 1: ORGANIZADOR -->
-  <main id="setup-view" class="container">
-    <div class="top-bar">
-      <div class="badge">🎁 Sem cadastro</div>
-      <div class="theme-switcher" role="group" aria-label="Tema visual">
-        <button type="button" class="theme-btn active" data-set-theme="classico">Azul</button>
-        <button type="button" class="theme-btn" data-set-theme="festivo">Festivo</button>
-        <button type="button" class="theme-btn" data-set-theme="moderno">Roxo</button>
-      </div>
-    </div>
-
-    <div class="header">
-      <h1>Sorteio de Amigo Secreto</h1>
-      <p>Monte a lista, gere links secretos e envie pelo WhatsApp sem ninguém precisar criar conta.</p>
-    </div>
-
-    <div class="field">
-      <label for="event-title">Nome do grupo ou confraternização</label>
-      <input type="text" id="event-title" placeholder="Ex: Confraternização da Equipe" autocomplete="off" />
-    </div>
-
-    <div class="field">
-      <div class="label-row">
-        <label for="names-input">Participantes (um por linha)</label>
-        <span class="counter-text" id="live-count">0 nomes</span>
-      </div>
-      <textarea id="names-input" placeholder="Ana&#10;Bruno&#10;Carlos&#10;Daniela"></textarea>
-      <div class="quick-row">
-        <button type="button" class="chip-btn" id="btn-sample">+ Preencher exemplo</button>
-        <button type="button" class="chip-btn" id="btn-clear">Limpar lista</button>
-      </div>
-    </div>
-
-    <button type="button" class="btn-primary" id="btn-generate">✨ Sortear e Gerar Links</button>
-
-    <section id="results-area" class="results-area hidden" aria-live="polite">
-      <div class="results-header">
-        <span class="results-title">Links individuais prontos</span>
-        <span class="count-pill" id="participants-count">0 pessoas</span>
-      </div>
-      <div id="links-list"></div>
-    </section>
-  </main>
-
-  <!-- TELA 2: PARTICIPANTE -->
-  <main id="reveal-view" class="container hidden">
-    <div class="top-bar">
-      <div class="badge">🔒 Bilhete secreto</div>
-      <div class="theme-switcher" role="group" aria-label="Tema visual">
-        <button type="button" class="theme-btn active" data-set-theme="classico">Azul</button>
-        <button type="button" class="theme-btn" data-set-theme="festivo">Festivo</button>
-        <button type="button" class="theme-btn" data-set-theme="moderno">Roxo</button>
-      </div>
-    </div>
-
-    <div class="header">
-      <div class="envelope-stage">
-        <div class="gift-orb" id="gift-orb">🎁</div>
-      </div>
-      <h1 id="display-title">Amigo Secreto</h1>
-      <p>Olá, <strong id="giver-name"></strong>! Toque no botão abaixo para abrir o seu bilhete.</p>
-    </div>
-
-    <button type="button" id="btn-reveal" class="btn-primary">👀 Revelar meu Amigo Secreto</button>
-
-    <div id="secret-box" class="reveal-box hidden" aria-live="polite">
-      <div class="reveal-label">Você tirou:</div>
-      <div class="secret-name" id="receiver-name"></div>
-      <div class="secret-tip">Tire um print ou guarde o nome antes de fechar.</div>
-      <button type="button" class="btn-secondary-ghost" id="btn-hide">🙈 Ocultar nome</button>
-    </div>
-  </main>
-
-  <script>
-    function encodeData(obj) {
-      const json = JSON.stringify(obj);
-      return btoa(encodeURIComponent(json));
+    .btn-whatsapp.sent {
+      background: #64748b;
+      box-shadow: none;
     }
 
-    function decodeData(str) {
-      const json = decodeURIComponent(atob(str));
-      return JSON.parse(json);
+    .btn-copy {
+      background: #fff;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-weight: 500;
     }
 
-    function montarMensagemWhatsApp(giver, title, personalLink) {
-      const eventoTexto = title ? ` do *${title}*` : '';
-      return (
-        `🎁 Olá, ${giver}! Chegou a hora do nosso Amigo Secreto${eventoTexto}.\n\n` +
-        `Acesse seu link individual para descobrir quem você tirou:\n${personalLink}`
-      );
-    }
+Use o código com cuidado.
+/* Tela do Bilhete Secreto */
+.ticket-view {
+text-align: center;
+padding: 10px 0;
+}
+.event-details-box {
+background: var(--accent-soft);
+border: 1px dashed var(--accent);
+border-radius: 14px;
+padding: 12px;
+margin: 16px 0;
+font-size: 0.86rem;
+color: var(--text-main);
+}
+.secret-reveal-box {
+background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+color: #fff;
+border-radius: 20px;
+padding: 28px 20px;
+margin: 20px 0;
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+border: 2px solid var(--accent);
+}
+.secret-name {
+font-family: 'Playfair Display', serif;
+font-size: 2.2rem;
+color: #ffd700;
+margin: 10px 0;
+text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.hidden {
+display: none !important;
+}
+footer {
+margin-top: 24px;
+text-align: center;
+color: rgba(255, 255, 255, 0.7);
+font-size: 0.8rem;
+}
 
-    function montarLinkWhatsApp(mensagem) {
-      return `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
-    }
 
-    function getUniqueNames() {
-      const raw = document.getElementById('names-input').value;
-      return [...new Set(raw.split('\n').map(n => n.trim()).filter(Boolean))];
-    }
 
-    function updateLiveCount() {
-      const count = getUniqueNames().length;
-      document.getElementById('live-count').textContent =
-        `${count} ${count === 1 ? 'nome' : 'nomes'}`;
-    }
+✨ 100% Gratuito • Sem cadastro
 
-    function applyTheme(themeName) {
-      document.body.setAttribute('data-theme', themeName);
-      document.querySelectorAll('.theme-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
-      });
-    }
+🎄 Festivo
+❄️ Azul
+✨ Roxo
 
-    window.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.theme-btn').forEach(btn => {
-        btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
-      });
+🎁
+Amigo Secreto
+Organize o sorteio da sua confraternização e envie o bilhete secreto direto no WhatsApp de cada pessoa.
+🎄 Detalhes da Confraternização
+Nome do grupo ou evento
+Valor sugerido (opcional)
+Data / Local (opcional)
+👥 Adicionar Participantes
 
-      const namesInput = document.getElementById('names-input');
-      namesInput.addEventListener('input', updateLiveCount);
-      updateLiveCount();
 
-      document.getElementById('btn-sample').addEventListener('click', () => {
-        namesInput.value = 'Ana\nBruno\nCarla\nDiego\nEduarda\nFelipe';
-        updateLiveCount();
-      });
 
-      document.getElementById('btn-clear').addEventListener('click', () => {
-        namesInput.value = '';
-        updateLiveCount();
-      });
++ Adicionar
+0 participantes
 
-      document.getElementById('btn-generate').addEventListener('click', gerarSorteio);
-      document.getElementById('btn-reveal').addEventListener('click', revelar);
-      document.getElementById('btn-hide').addEventListener('click', ocultar);
+✨ Exemplo
+Limpar
 
-      const params = new URLSearchParams(window.location.search);
-      const token = params.get('s');
+🎲 Sortear e Gerar Botões do WhatsApp
+📲 Enviar Bilhetes no WhatsApp
+Clique no botão verde ao lado de cada nome para abrir a conversa já com o link secreto pronto:
+🎅
+🔒 Bilhete Confidencial
+Amigo Secreto
+Olá, Participante!
+Certifique-se de que ninguém está olhando a sua tela antes de abrir.
+👀 Revelar meu Amigo Secreto
+Você tirou:
+---
+📸 Tire um print ou anote para não esquecer!
+🙈 Ocultar nome novamente
+✨ Criar o meu próprio sorteio
 
-      if (token) {
-        try {
-          const data = decodeData(token);
-          document.getElementById('setup-view').classList.add('hidden');
-          document.getElementById('reveal-view').classList.remove('hidden');
-          if (data.t) document.getElementById('display-title').textContent = data.t;
-          document.getElementById('giver-name').textContent = data.g;
-          document.getElementById('receiver-name').textContent = data.r;
-        } catch (e) {
-          alert('Link inválido ou corrompido.');
-        }
-      }
-    });
+Feito para celebrar momentos especiais ✨
 
-    function revelar() {
-      document.getElementById('btn-reveal').classList.add('hidden');
-      document.getElementById('secret-box').classList.remove('hidden');
-      const orb = document.getElementById('gift-orb');
-      orb.textContent = '🎉';
-      orb.classList.add('opened');
-    }
-
-    function ocultar() {
-      document.getElementById('secret-box').classList.add('hidden');
-      document.getElementById('btn-reveal').classList.remove('hidden');
-      const orb = document.getElementById('gift-orb');
-      orb.textContent = '🎁';
-      orb.classList.remove('opened');
-    }
-
-    function gerarSorteio() {
-      const title = document.getElementById('event-title').value.trim();
-      const names = getUniqueNames();
-
-      if (names.length < 3) {
-        alert('Adicione pelo menos 3 participantes diferentes.');
-        return;
-      }
-
-      const shuffled = [...names];
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-
-      const baseUrl = window.location.origin + window.location.pathname;
-      const listEl = document.getElementById('links-list');
-      listEl.innerHTML = '';
-
-      shuffled.forEach((giver, index) => {
-        const receiver = shuffled[(index + 1) % shuffled.length];
-        const token = encodeData({ g: giver, r: receiver, t: title });
-        const personalLink = `${baseUrl}?s=${encodeURIComponent(token)}`;
-        const waMessage = montarMensagemWhatsApp(giver, title, personalLink);
-        const waUrl = montarLinkWhatsApp(waMessage);
-
-        const item = document.createElement('div');
-        item.className = 'link-item';
-
-        const nameSpan = document.createElement('span');
-        nameSpan.className = 'participant-name';
-        nameSpan.textContent = giver;
-
-        const actionsDiv = document.createElement('div');
-        actionsDiv.className = 'actions';
-
-        const copyBtn = document.createElement('button');
-        copyBtn.type = 'button';
-        copyBtn.className = 'btn-action btn-copy';
-        copyBtn.textContent = 'Copiar';
-        copyBtn.addEventListener('click', () => copiarLink(copyBtn, personalLink));
-
-        const waLink = document.createElement('a');
-        waLink.className = 'btn-action btn-wa';
-        waLink.href = waUrl;
-        waLink.target = '_blank';
-        waLink.rel = 'noopener noreferrer';
-        waLink.textContent = 'WhatsApp';
-
-        actionsDiv.appendChild(copyBtn);
-        actionsDiv.appendChild(waLink);
-        item.appendChild(nameSpan);
-        item.appendChild(actionsDiv);
-        listEl.appendChild(item);
-      });
-
-      document.getElementById('participants-count').textContent =
-        `${shuffled.length} ${shuffled.length === 1 ? 'pessoa' : 'pessoas'}`;
-      document.getElementById('results-area').classList.remove('hidden');
-    }
-
-    function copiarLink(btn, link) {
-      navigator.clipboard.writeText(link).then(() => {
-        btn.textContent = 'Copiado!';
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = 'Copiar';
-          btn.classList.remove('copied');
-        }, 2000);
-      });
-    }
-  </script>
-</body>
-</html>
+let participants = [];
+// Alternar temas
+function setTheme(theme, btn) {
+document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+if (theme === 'festivo') {
+document.documentElement.removeAttribute('data-theme');
+} else {
+document.documentElement.setAttribute('data-theme', theme);
+}
+}
+// Formatar telefone para API do WhatsApp
+function cleanPhone(phone) {
+let digits = phone.replace(/\D/g, '');
+if (digits.length === 10 || digits.length === 11) {
+digits = '55' + digits;
+}
+return digits;
+}
+function handleEnter(e) {
+if (e.key === 'Enter') {
+e.preventDefault();
+addParticipant();
+}
+}
+function addParticipant() {
+const nameInput = document.getElementById('personName');
+const phoneInput = document.getElementById('personPhone');
+const name = nameInput.value.trim();
+const phone = phoneInput.value.trim();
+if (!name) {
+alert('Digite o nome do participante.');
+nameInput.focus();
+return;
+}
+if (participants.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+alert('Já existe um participante com esse nome. Adicione um sobrenome para diferenciar!');
+return;
+}
+participants.push({ name, phone: cleanPhone(phone), rawPhone: phone });
+nameInput.value = '';
+phoneInput.value = '';
+nameInput.focus();
+renderList();
+}
+function removeParticipant(index) {
+participants.splice(index, 1);
+renderList();
+}
+function renderList() {
+const list = document.getElementById('participantList');
+const count = document.getElementById('participantCount');
+list.innerHTML = '';
+count.innerText = ${participants.length} ${participants.length === 1 ? 'participante' : 'participantes'};
+participants.forEach((p, idx) => {
+const li = document.createElement('li');
+li.className = 'participant-item';
+li.innerHTML = <div class="participant-info"> <strong>${p.name}</strong> <span>${p.rawPhone ? '📱 ' + p.rawPhone : '⚠️ Sem WhatsApp (gerará link para copiar)'}</span> </div> <button class="btn-remove" onclick="removeParticipant(${idx})" title="Remover">✕</button>;
+list.appendChild(li);
+});
+}
+function fillExample() {
+participants = [
+{ name: 'Ana Clara', phone: '5584999991111', rawPhone: '(84) 99999-1111' },
+{ name: 'Bruno Silva', phone: '5584999992222', rawPhone: '(84) 99999-2222' },
+{ name: 'Carla Souza', phone: '5584999993333', rawPhone: '(84) 99999-3333' },
+{ name: 'Diego Lima', phone: '5584999994444', rawPhone: '(84) 99999-4444' }
+];
+document.getElementById('groupName').value = 'Confraternização de Natal 🎄';
+document.getElementById('giftValue').value = 'R$ 50,00';
+document.getElementById('eventDate').value = '22/12 às 19h30';
+renderList();
+}
+function clearAll() {
+participants = [];
+renderList();
+document.getElementById('resultsBox').style.display = 'none';
+}
+// Codificar dados do bilhete na URL (Base64 seguro para acentos)
+function encodeTicket(obj) {
+const json = JSON.stringify(obj);
+return btoa(unescape(encodeURIComponent(json)));
+}
+function decodeTicket(str) {
+const json = decodeURIComponent(escape(atob(str)));
+return JSON.parse(json);
+}
+// Realizar o sorteio (ninguém tira a si mesmo)
+function runDraw() {
+if (participants.length < 3) {
+alert('Adicione pelo menos 3 participantes para realizar o sorteio!');
+return;
+}
+const groupName = document.getElementById('groupName').value.trim() || 'Amigo Secreto';
+const giftValue = document.getElementById('giftValue').value.trim();
+const eventDate = document.getElementById('eventDate').value.trim();
+let receivers = [...participants];
+let valid = false;
+while (!valid) {
+for (let i = receivers.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[receivers[i], receivers[j]] = [receivers[j], receivers[i]];
+}
+valid = participants.every((giver, i) => giver.name !== receivers[i].name);
+}
+const container = document.getElementById('linksContainer');
+container.innerHTML = '';
+const baseUrl = window.location.origin + window.location.pathname;
+participants.forEach((giver, i) => {
+const receiver = receivers[i];
+const payload = encodeTicket({
+g: groupName,
+v: giftValue,
+d: eventDate,
+de: giver.name,
+para: receiver.name
+});
+const secretUrl = ${baseUrl}?b=${encodeURIComponent(payload)};
+let msg = Olá, *${giver.name}*! 🎁✨\nSaiu o sorteio do *${groupName}*!\n;
+if (giftValue) msg += 💰 Valor sugerido: *${giftValue}*\n;
+if (eventDate) msg += 📅 Quando: *${eventDate}*\n;
+msg += \nToque no seu bilhete secreto abaixo para descobrir quem você tirou (não compartilhe com ninguém):\n${secretUrl};
+const waUrl = giver.phone
+? https://wa.me{giver.phone}?text=${encodeURIComponent(msg)}
+: https://whatsapp.com{encodeURIComponent(msg)};
+const card = document.createElement('div');
+card.className = 'result-card';
+card.innerHTML = <div> <strong>${giver.name}</strong> <div style="font-size: 0.78rem; color: var(--text-muted);"> ${giver.rawPhone ? giver.rawPhone : 'Enviar selecionando contato'} </div> </div> <div style="display: flex; gap: 6px;"> <button class="btn-copy" onclick="copyLink('${secretUrl}', this)">Copiar</button> <a href="${waUrl}" target="_blank" class="btn-whatsapp" onclick="markSent(this)"> 📲 Enviar no WhatsApp </a> </div>;
+container.appendChild(card);
+});
+const resultsBox = document.getElementById('resultsBox');
+resultsBox.style.display = 'block';
+resultsBox.scrollIntoView({ behavior: 'smooth' });
+}
+function markSent(el) {
+el.classList.add('sent');
+el.innerHTML = '✅ Enviado';
+}
+function copyLink(url, btn) {
+navigator.clipboard.writeText(url);
+const original = btn.innerText;
+btn.innerText = 'Copiado!';
+setTimeout(() => btn.innerText = original, 2000);
+}
+// Verificar se a página foi aberta através de um link de bilhete (?b=...)
+window.addEventListener('DOMContentLoaded', () => {
+const params = new URLSearchParams(window.location.search);
+const ticketCode = params.get('b');
+if (ticketCode) {
+try {
+const data = decodeTicket(ticketCode);
+document.getElementById('organizerView').classList.add('hidden');
+document.getElementById('ticketView').classList.remove('hidden');
+document.getElementById('ticketGroupTitle').innerText = data.g || 'Amigo Secreto';
+document.getElementById('ticketReceiverName').innerText = data.de;
+document.getElementById('secretFriendName').innerText = data.para;
+if (data.v || data.d) {
+const infoBox = document.getElementById('ticketEventInfo');
+infoBox.classList.remove('hidden');
+infoBox.innerHTML = ${data.v ?💰 Valor do presente: ${data.v}: ''} ${data.d ?📅 Data / Local: ${data.d}: ''};
+}
+} catch (e) {
+alert('Link de bilhete inválido ou corrompido.');
+}
+}
+});
+function revealSecret() {
+document.getElementById('confirmStep').classList.add('hidden');
+document.getElementById('revealedStep').classList.remove('hidden');
+}
+function hideSecret() {
+document.getElementById('revealedStep').classList.add('hidden');
+document.getElementById('confirmStep').classList.remove('hidden');
+}
